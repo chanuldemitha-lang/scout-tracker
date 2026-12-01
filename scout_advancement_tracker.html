@@ -97,7 +97,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-pwc-gold overflow-hidden shrink-0">
-                    <img data-troop-logo src="file:///C:/Users/User/Downloads/New%20folder%20(2)/troop-logo.png" onerror="this.onerror=null;this.src='troop-logo.png';" alt="6th Moratuwa Scout Troop Logo" class="w-full h-full object-cover rounded-full">
+                    <img data-troop-logo src="troop-logo.png" onerror="this.onerror=null;this.src='troop-logo.png';" alt="6th Moratuwa Scout Troop Logo" class="w-full h-full object-cover rounded-full">
                 </div>
                 <div class="min-w-0">
                     <div class="text-base sm:text-lg font-extrabold text-pwc-maroon truncate">
@@ -450,16 +450,16 @@
         const TRACKER_STORAGE_KEY = 'princescouts_advancement_tracker_6th_ms_v3';
         const MAIN_PORTAL_STORAGE_KEY = 'princescouts_nocode_v12';
         const DEFAULT_PW = 'PWC32153';
-        const DEFAULT_LOGO = 'file:///C:/Users/User/Downloads/New%20folder%20(2)/troop-logo.png';
+        const DEFAULT_LOGO = 'troop-logo.png';
 
-        // Your Firebase Web App configuration for princescouts-tracker
+        // Exact Firebase Web App configuration for princescouts-tracker
         const PUBLIC_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAJPCWfugDT6-vhowMqoe8A89ppqGuZnWc",
             authDomain: "princescouts-tracker.firebaseapp.com",
             projectId: "princescouts-tracker",
             storageBucket: "princescouts-tracker.firebasestorage.app",
-            messagingSenderId: "387875025457",
-            appId: "1:387875025457:web:cfffe306f6254479b73b10",
+            messagingSenderId: "307875025457",
+            appId: "1:307875025457:web:cff7e306f6254479b73b10",
             measurementId: "G-Y9NZLLQQJ8"
         };
 
@@ -834,12 +834,12 @@
                     if (typeof __app_id !== 'undefined' && __app_id) {
                         appId = __app_id;
                     }
-                } else if (PUBLIC_FIREBASE_CONFIG && PUBLIC_FIREBASE_CONFIG.apiKey) {
+                } else if (PUBLIC_FIREBASE_CONFIG && PUBLIC_FIREBASE_CONFIG.apiKey && !PUBLIC_FIREBASE_CONFIG.apiKey.includes('PASTE_YOUR_EXACT')) {
                     firebaseConfig = PUBLIC_FIREBASE_CONFIG;
                 }
 
                 if (!firebaseConfig) {
-                    setCloudSyncUI('offline', 'Preview Mode');
+                    setCloudSyncUI('offline', 'Local Cache');
                     return;
                 }
 
