@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout Advancement &amp; Proficiency Tracker | 6th Moratuwa Scout Troop</title>
+    <meta name="description" content="Private Scout Advancement & Proficiency Tracker for 6th Moratuwa Scout Troop, Prince of Wales' College, Moratuwa.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pwc: {
+                            maroon: '#6A0D1D',
+                            maroonDark: '#4A0713',
+                            maroonLight: '#8B152A',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA8A22',
+                        },
+                        scout: {
+                            purple: '#4D2A7A',
+                            purpleDark: '#361C58',
+                            purpleLight: '#6B42A1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'sans-serif'],
+                        sinhala: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .hero-bg {
+            background-color: #4A0713;
+            background-image:
+                radial-gradient(at 85% 15%, rgba(77, 42, 122, 0.75) 0px, transparent 55%),
+                radial-gradient(at 15% 85%, rgba(212, 175, 55, 0.22) 0px, transparent 50%),
+                linear-gradient(135deg, rgba(106, 13, 29, 0.96) 0%, rgba(54, 28, 88, 0.94) 100%);
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8921E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        body:not(.leader-unlocked) [data-leader-only] {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pwc-maroon selection:text-white overflow-x-hidden">
+
+    <!-- Top Security & Troop Banner -->
+    <div class="bg-pwc-maroonDark text-white text-xs py-2.5 px-4 border-b border-pwc-gold/35">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-pwc-gold text-pwc-maroonDark font-extrabold text-[10px] uppercase tracking-wider">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> Troop Protected Portal
+                </span>
+                <span class="text-slate-200 font-sinhala">6 වන මොරටුව බාලදක්ෂ සමූහය — Advancement &amp; Proficiency Tracker</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="princescouts_official_web_portal  00 (1).html" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left text-[11px] text-pwc-gold"></i>
+                    <span>Main Website</span>
+                </a>
+                <button id="header-leader-btn" type="button" onclick="openLeaderLoginModal()" class="px-3 py-1 rounded-lg bg-pwc-gold hover:bg-pwc-goldLight text-pwc-maroonDark font-bold transition flex items-center gap-1.5">
+                    <i id="header-leader-icon" class="fa-solid fa-user-shield text-[11px]"></i>
+                    <span id="header-leader-label">Leader / Admin Mode</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-white p-0.5 border-2 border-pwc-gold overflow-hidden shrink-0">
+                    <img data-troop-logo src="file:///C:/Users/User/Downloads/New%20folder%20(2)/troop-logo.png" onerror="this.onerror=null;this.src='troop-logo.png';" alt="6th Moratuwa Scout Troop Logo" class="w-full h-full object-cover rounded-full">
+                </div>
+                <div class="min-w-0">
+                    <div class="text-base sm:text-lg font-extrabold text-pwc-maroon truncate">
+                        Prince<span class="text-scout-purple">Scouts</span> <span class="text-slate-400 font-semibold text-xs sm:text-sm">/ Progress Tracker</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate">Prince of Wales' College • 6th M/S Moratuwa</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span id="cloud-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                    <i id="cloud-sync-icon" class="fa-solid fa-cloud-arrow-up"></i>
+                    <span id="cloud-sync-text">Connecting Cloud...</span>
+                </span>
+                <span id="session-status-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <i class="fa-solid fa-lock-open"></i> Troop Access Active
+                </span>
+                <button data-leader-only type="button" onclick="openLeaderWorkspace('overview')" class="px-3.5 py-2 rounded-xl bg-scout-purple hover:bg-scout-purpleDark text-white text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Manage &amp; Stages</span>
+                </button>
+                <button data-leader-only type="button" onclick="lockLeaderMode()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                    <i class="fa-solid fa-lock"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Strip -->
+    <section class="hero-bg text-white py-10 sm:py-14 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-pwc-gold/40 text-xs font-bold text-pwc-goldLight">
+                        <i class="fa-solid fa-award"></i> සාමාජික පදක්කම → බාලදක්ෂ ප්‍රදානය → ප්‍රධාන කොමසාරිස් → අග්‍රාමාත්‍ය → ජනාධිපති බාලදක්ෂ
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Scout Advancement &amp; <span class="gold-text">Proficiency Tracker</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-sinhala">
+                        6 වන මොරටුව බාලදක්ෂ සමූහයේ සාමාජිකයින් සඳහා සකස් කළ Advancement Tracker එකයි. ඔබගේ <strong>Admission No</strong> ඇතුළත් කර දැනට සිටින ප්‍රදානයේ සම්පූර්ණ කළ ප්‍රතිශතය, <strong>ජනාධිපති ප්‍රදානයට</strong> ඇති ප්‍රගති ප්‍රතිශතය, <strong>වයස 18 සීමාව</strong> සහ තව ඉතිරිව ඇති දේවල් බලාගන්න.
+                    </p>
+                </div>
+
+                <!-- Quick 5-Stage Ladder Preview -->
+                <div class="bg-black/30 backdrop-blur-md border border-white/15 rounded-2xl p-4 lg:w-96 space-y-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-pwc-gold">Award Progression Path</div>
+                    <div id="hero-stage-pills" class="flex flex-wrap gap-1.5"></div>
+                    <p class="text-[11px] text-slate-300 pt-1 font-sinhala">
+                        6 වන මොරටුව සමූහයේ සටහන් පත්‍රිකා අනුව (Service Periods: 3m / 6m / 9m / 9m / 9m).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Troop Summary KPI Strip (Visible when unlocked) -->
+            <div id="troop-kpi-strip" class="hidden mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <div class="text-[11px] uppercase font-bold text-pwc-goldLight">Tracked Scouts</div>
+                    <div id="kpi-total-scouts" class="text-2xl font-extrabold text-white mt-0.5">0</div>
+                    <div class="text-[11px] text-slate-300 font-sinhala">ලියාපදිංචි බාලදක්ෂයින්</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <div class="text-[11px] uppercase font-bold text-pwc-goldLight">Senior / President's Path</div>
+                    <div id="kpi-senior-track" class="text-2xl font-extrabold text-pwc-gold mt-0.5">0</div>
+                    <div class="text-[11px] text-slate-300 font-sinhala">Chief Comm. / PM / President's</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <div class="text-[11px] uppercase font-bold text-amber-300">Needs Follow-up (&lt;35%)</div>
+                    <div id="kpi-at-risk" class="text-2xl font-extrabold text-amber-300 mt-0.5">0</div>
+                    <div class="text-[11px] text-slate-300 font-sinhala">අවධානය අවශ්‍ය සිසුන්</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+                    <div class="text-[11px] uppercase font-bold text-emerald-300">Avg. President's Path</div>
+                    <div id="kpi-avg-pct" class="text-2xl font-extrabold text-emerald-300 mt-0.5">0%</div>
+                    <div class="text-[11px] text-slate-300 font-sinhala">සාමාන්‍ය ප්‍රගතිය</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT AREA (Gated by Troop Access Password) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        <!-- Locked State Banner (Shown until Troop Password is verified) -->
+        <div id="troop-gate-wall" class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-md text-center max-w-xl mx-auto space-y-5">
+            <div class="w-16 h-16 rounded-2xl bg-pwc-maroon text-pwc-gold flex items-center justify-center text-2xl mx-auto shadow-md">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div class="space-y-2">
+                <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+                    6th Moratuwa Scouts Only
+                </span>
+                <h2 class="text-2xl font-extrabold text-slate-900">Troop Access Password Required</h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-sinhala">
+                    පාසලේ නොවන අයට මෙම advancement සහ proficiency තොරතුරු නොපෙනෙන පරිදි මෙම පිටුව Password එකකින් ආරක්ෂා කර ඇත. කරුණාකර Troop Password එක ඇතුළත් කරන්න.
+                </p>
+            </div>
+            <form id="troop-access-form" class="space-y-3 text-left">
+                <div>
+                    <label for="troop-access-input" class="block text-xs font-bold text-slate-700 uppercase mb-1">Troop Password</label>
+                    <input type="password" id="troop-access-input" required placeholder="Enter troop password (e.g., PWC32153)..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-pwc-maroon">
+                </div>
+                <p id="troop-access-error" class="hidden text-xs font-semibold text-red-600">Password වැරදියි! නැවත උත්සාහ කරන්න.</p>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-pwc-maroon to-scout-purple hover:from-pwc-maroonDark hover:to-scout-purpleDark text-white text-sm font-bold shadow transition">
+                    <i class="fa-solid fa-unlock mr-1.5"></i> Unlock Tracker
+                </button>
+            </form>
+        </div>
+
+        <!-- Unlocked Tracker Workspace -->
+        <div id="tracker-workspace" class="hidden space-y-10">
+
+            <!-- 1. SCOUT ADMISSION NO LOOKUP CARD -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-pwc-maroon">
+                            <i class="fa-solid fa-magnifying-glass mr-1"></i> Scout Lookup • Admission No සෙවීම
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Check Your Award &amp; Badge Progress</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-sinhala">
+                            ඔබගේ Admission No එක (උදා: <code>24589</code>) හෝ නම සොයාගෙන දැනට සිටින ප්‍රදානයේ ප්‍රගතිය, ජනාධිපති ප්‍රදානයට ඇති ප්‍රගතිය, වයස 18ට ඇති කාලය සහ ඉතුරු දේවල් බලන්න.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-bold text-slate-500">Quick Sample:</span>
+                        <button type="button" onclick="quickSelectScout('24589')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pwc-maroon hover:text-white text-xs font-bold text-slate-700 transition">#24589</button>
+                        <button type="button" onclick="quickSelectScout('24612')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pwc-maroon hover:text-white text-xs font-bold text-slate-700 transition">#24612</button>
+                        <button type="button" onclick="quickSelectScout('24704')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pwc-maroon hover:text-white text-xs font-bold text-slate-700 transition">#24704</button>
+                    </div>
+                </div>
+
+                <form id="scout-lookup-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="lookup-admission-input" list="scout-datalist" required placeholder="Enter Admission No or Scout Name (e.g., 24589)..." class="w-full pl-11 pr-4 py-3.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pwc-maroon">
+                        <datalist id="scout-datalist"></datalist>
+                    </div>
+                    <button type="submit" class="px-6 py-3.5 rounded-xl bg-pwc-maroon hover:bg-pwc-maroonDark text-white text-sm font-bold shadow transition shrink-0">
+                        <i class="fa-solid fa-search mr-1.5"></i> Check Progress
+                    </button>
+                </form>
+
+                <!-- Selected Scout Result View -->
+                <div id="scout-progress-result" class="hidden space-y-6 pt-2"></div>
+            </section>
+
+            <!-- 2. LEADER OVERVIEW: STAGE-WISE SCOUTS SUMMARY -->
+            <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-scout-purple">
+                            <i class="fa-solid fa-layer-group mr-1"></i> Award Stage Overview • ප්‍රදානය අනුව බැලීම
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Scouts by Award Stage</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5 font-sinhala">
+                            එක එක ප්‍රදානයේ (සාමාජික පදක්කම, බාලදක්ෂ ප්‍රදානය, ප්‍රධාන කොමසාරිස්, අග්‍රාමාත්‍ය, ජනාධිපති බාලදක්ෂ) දැනට සිටින සිසුන් එකපාර බලන්න.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="filter-at-risk-btn" onclick="toggleAtRiskOverview()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition">
+                            <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i> <span id="at-risk-btn-label">Show Needs Follow-up (&lt;35%)</span>
+                        </button>
+                        <button data-leader-only type="button" onclick="openLeaderWorkspace('add-scout')" class="px-4 py-2 rounded-xl bg-pwc-maroon hover:bg-pwc-maroonDark text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-user-plus mr-1.5"></i> Add / Import Scouts
+                        </button>
+                        <button data-leader-only type="button" onclick="openLeaderWorkspace('stages')" class="px-4 py-2 rounded-xl bg-scout-purple hover:bg-scout-purpleDark text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-list-check mr-1.5"></i> Edit Stage Tasks &amp; Badges
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5 Stage Columns Grid -->
+                <div id="stage-overview-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- LEADER LOGIN MODAL -->
+    <div id="leader-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeLeaderLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-scout-purple text-white flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">Leader / Admin Access</h3>
+            <p class="text-xs text-slate-600 mt-1 font-sinhala">
+                Scouts ලාගේ badges, award requirements, service periods, stage promotion සහ stages සංස්කරණය කිරීමට Leader/Admin Password ඇතුළත් කරන්න.
+            </p>
+            <form id="leader-login-form" class="mt-4 space-y-3">
+                <div>
+                    <label for="leader-password-input" class="block text-xs font-bold text-slate-700 uppercase mb-1">Leader / Admin Password</label>
+                    <input type="password" id="leader-password-input" required placeholder="Enter password..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-scout-purple">
+                </div>
+                <p id="leader-login-error" class="hidden text-xs font-semibold text-red-600">Password වැරදියි! නැවත උත්සාහ කරන්න.</p>
+                <button type="submit" class="w-full py-3 rounded-xl bg-scout-purple hover:bg-scout-purpleDark text-white text-xs font-bold transition">
+                    <i class="fa-solid fa-unlock mr-1.5"></i> Unlock Leader Controls
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LEADER EASY MANAGER WORKSPACE MODAL -->
+    <div id="leader-workspace-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-pwc-maroonDark text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-lg font-extrabold flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-pwc-gold"></i> Leader Advancement &amp; Badge Manager
+                    </h3>
+                    <p class="text-xs text-slate-300 font-sinhala">Scouts ලාගේ ප්‍රදාන/පදක්කම් tick කරන්න, ඊළඟ Stage එකට උසස් කරන්න, Scouts ලා 100+ වුවද add/import කරන්න, හෝ stage tasks/badges සකසන්න.</p>
+                </div>
+                <button type="button" onclick="closeLeaderWorkspace()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap gap-1 px-6 pt-3 bg-slate-100 border-b border-slate-200 text-xs font-bold shrink-0">
+                <button type="button" data-lw-tab="overview" class="lw-tab px-4 py-2.5 rounded-t-xl bg-white text-pwc-maroon border-t border-x border-slate-200">Update Scouts Progress</button>
+                <button type="button" data-lw-tab="add-scout" class="lw-tab px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/60">Add / Bulk Import Scouts</button>
+                <button type="button" data-lw-tab="stages" class="lw-tab px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/60">Stages, Tasks &amp; Badges</button>
+                <button type="button" data-lw-tab="settings" class="lw-tab px-4 py-2.5 rounded-t-xl text-slate-600 hover:bg-white/60">Password &amp; Backup</button>
+            </div>
+
+            <!-- Tab Body -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-6">
+
+                <!-- TAB 1: UPDATE SCOUTS PROGRESS -->
+                <div id="lw-tab-overview" class="lw-content space-y-5">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="leader-filter-search" oninput="renderLeaderScoutEditor()" placeholder="Filter by Admission No, Name, or Patrol..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs bg-white">
+                        <select id="leader-filter-stage" onchange="renderLeaderScoutEditor()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                            <option value="all">All 5 Award Stages</option>
+                        </select>
+                    </div>
+                    <div id="leader-scouts-editor-list" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB 2: ADD SINGLE OR BULK IMPORT 100+ SCOUTS -->
+                <div id="lw-tab-add-scout" class="lw-content hidden space-y-6">
+                    <form id="add-tracker-scout-form" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                        <h4 class="text-sm font-extrabold text-pwc-maroon uppercase">1. Add Single Scout</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Admission No *</label>
+                                <input type="text" id="new-ts-adm" required placeholder="e.g., 24801" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Full Name *</label>
+                                <input type="text" id="new-ts-name" required placeholder="e.g., Kavindu Sandaruwan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Date of Birth (DOB)</label>
+                                <input type="date" id="new-ts-dob" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Grade</label>
+                                <input type="text" id="new-ts-grade" placeholder="e.g., Grade 9" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Patrol</label>
+                                <input type="text" id="new-ts-patrol" placeholder="e.g., Paravi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                            <div class="lg:col-span-4">
+                                <label class="block text-[11px] font-bold text-slate-700 mb-1">Current Award Stage</label>
+                                <select id="new-ts-stage" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white"></select>
+                            </div>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-pwc-maroon hover:bg-pwc-maroonDark text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Add Scout to Tracker
+                        </button>
+                    </form>
+
+                    <!-- Bulk Import 100+ Scouts from Excel / Google Sheets -->
+                    <div class="bg-purple-50/60 p-5 rounded-2xl border border-scout-purple/25 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-scout-purple uppercase">2. Bulk Import 100+ Scouts (Excel / Google Sheets Copy-Paste)</h4>
+                                <p class="text-xs text-slate-600 mt-0.5 font-sinhala">
+                                    Scouts ලා 100කට වැඩි ගණනක් එකවර ඇතුළත් කිරීමට Excel/Google Sheets වල columns 6 (<code>Admission No</code>, <code>Full Name</code>, <code>DOB</code>, <code>Grade</code>, <code>Patrol</code>, <code>Stage</code>) පිළිවෙළට තබා rows ටික Copy කර මෙතැන Paste කරන්න.
+                                </p>
+                            </div>
+                            <button type="button" onclick="downloadScoutCsvTemplate()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-scout-purple border border-scout-purple/30 text-xs font-bold shrink-0">
+                                <i class="fa-solid fa-file-csv mr-1"></i> Download CSV Template
+                            </button>
+                        </div>
+
+                        <textarea id="bulk-scouts-textarea" rows="6" placeholder="24801&#9;Kavindu Sandaruwan&#9;2013-05-14&#9;Grade 8&#9;Paravi&#9;scout-award&#10;24802&#9;Dineth Prabodha&#9;2014-02-20&#9;Grade 7&#9;Ukusu&#9;membership" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-white focus:outline-none focus:ring-2 focus:ring-scout-purple"></textarea>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <p id="bulk-import-status" class="text-xs font-bold text-scout-purple font-sinhala"></p>
+                            <button type="button" onclick="importBulkScouts()" class="px-5 py-2.5 rounded-xl bg-scout-purple hover:bg-scout-purpleDark text-white text-xs font-bold transition">
+                                <i class="fa-solid fa-file-import mr-1.5"></i> Import All Scouts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: STAGES, TASKS & PROFICIENCY BADGES -->
+                <div id="lw-tab-stages" class="lw-content hidden space-y-5">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 font-sinhala">
+                        6 වන මොරටුව සමූහයේ සටහන් පත්‍රිකා අනුව සැකසූ Stages 5 සඳහා අවශ්‍ය <strong>අවශ්‍යතා &amp; සේවා කාල</strong>, <strong>ආරම්භක වයස / කාල රාමු</strong> සහ <strong>ප්‍රවීණතා පදක්කම්</strong> පහසුවෙන් add හෝ remove කරන්න.
+                    </div>
+                    <div id="leader-stages-config-list" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB 4: PASSWORD & BACKUP -->
+                <div id="lw-tab-settings" class="lw-content hidden space-y-5">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <h4 class="text-sm font-bold text-slate-900">Troop &amp; Leader Password</h4>
+                        <p class="text-xs text-slate-600 font-sinhala">
+                            මෙම Tracker පිටුවට ඇතුළුවීමට සහ Leader/Admin edit කිරීමට භාවිතා වන Password එක වෙනස් කරන්න (Default: <code>PWC32153</code>).
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="settings-pw-input" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-mono bg-white">
+                            <button type="button" onclick="saveTrackerPassword()" class="px-4 py-2 rounded-xl bg-pwc-maroon text-white text-xs font-bold hover:bg-pwc-maroonDark">
+                                Save Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <h4 class="text-sm font-bold text-slate-900">JSON Data Export / Reset</h4>
+                        <p class="text-xs text-slate-600">Backup or transfer scout progress data across devices.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="exportTrackerJSON()" class="px-4 py-2 rounded-xl bg-scout-purple text-white text-xs font-bold hover:bg-scout-purpleDark">
+                                <i class="fa-solid fa-download mr-1.5"></i> Export JSON Backup
+                            </button>
+                            <button type="button" onclick="resetTrackerData()" class="px-4 py-2 rounded-xl bg-white border border-red-300 text-red-700 text-xs font-bold hover:bg-red-50">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset to 6th Moratuwa Default Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const TRACKER_STORAGE_KEY = 'princescouts_advancement_tracker_6th_ms_v3';
+        const MAIN_PORTAL_STORAGE_KEY = 'princescouts_nocode_v12';
+        const DEFAULT_PW = 'PWC32153';
+        const DEFAULT_LOGO = 'file:///C:/Users/User/Downloads/New%20folder%20(2)/troop-logo.png';
+
+        // Your Firebase Web App configuration for princescouts-tracker
+        const PUBLIC_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAJPCWfugDT6-vhowMqoe8A89ppqGuZnWc",
+            authDomain: "princescouts-tracker.firebaseapp.com",
+            projectId: "princescouts-tracker",
+            storageBucket: "princescouts-tracker.firebasestorage.app",
+            messagingSenderId: "387875025457",
+            appId: "1:387875025457:web:cfffe306f6254479b73b10",
+            measurementId: "G-Y9NZLLQQJ8"
+        };
+
+        const defaultTrackerData = {
+            troopPassword: DEFAULT_PW,
+            logoSrc: DEFAULT_LOGO,
+            stages: [
+                {
+                    id: 'membership',
+                    name: 'සාමාජික පදක්කම',
+                    badgeLabel: 'Stage 1 • සේවා කාලය මාස 03',
+                    targetTimeline: 'වයස අවු. 10 මාස 02න් පසුව • සේවා කාලය මාස 03',
+                    serviceMonths: 3,
+                    tasks: [
+                        '01. බාලදක්ෂ පොරොන්දුව හා බාලදක්ෂ නීතිය',
+                        '02. ජාතික ගීය',
+                        '03. බාලදක්ෂ සලකුණ සහ ආචාරය',
+                        '04. නිර්මාතෘවරයා',
+                        '05. නලා සංඥා සහ හස්ත සංඥා',
+                        '06. ගැට හා වෙළීම් 1',
+                        '07. සුරුබුහුටිකම හා නිසි පිළිවෙළ 1',
+                        '08. ලොග් පොත 1',
+                        '09. සරල සෞඛ්‍ය පුරුදු 1',
+                        '10. හානියෙන් සුරක්ෂාව 7',
+                        '11. සකසුරුවම හා ඉතිරි කිරීමේ ගිණුම 1',
+                        '12. යහපත් පුරුදු 1',
+                        '13. ප්‍රථමාධාර 1',
+                        '14. වන මං සලකුණු',
+                        'සේවා කාලය මාස 03'
+                    ],
+                    proficiencyBadges: []
+                },
+                {
+                    id: 'scout-award',
+                    name: 'බාලදක්ෂ ප්‍රදානය',
+                    badgeLabel: 'Stage 2 • මාස 6ක සේවය',
+                    targetTimeline: 'වයස අවු. 10 මාස 09න් පසුව • මාස 6ක සේවය',
+                    serviceMonths: 6,
+                    tasks: [
+                        '01. ශ්‍රී ලංකා බාලදක්ෂ ව්‍යාපාරය',
+                        '02. ජාතික ධජය හා ජාතික සංකේත',
+                        '03. සරල සෞඛ්‍ය පුරුදු 2',
+                        '04. නිවැරදි ඉරියව් හා චර්යා ධර්ම',
+                        '05. ප්‍රජා සෞඛ්‍යය 1',
+                        '06. ධජය විහිදුවීම/ එසවීම',
+                        '07. අවට ප්‍රදේශය පිළිබඳව අවබෝධය 1',
+                        '08. එළිමහන් ක්‍රියාකාරකම්',
+                        '09. තිරසර බව සඳහා පරිසර ආරක්ෂාව',
+                        '10. හානියෙන් සුරක්ෂාව',
+                        '11. ගැට හා බැමි 2',
+                        '12. පුරෝගාමී ක්‍රියාකාරකම් 1',
+                        '13. මාලිමාව හා සිතියම්කරණය 1',
+                        '14. බී.පී ව්‍යායාම',
+                        '15. ඉන්ද්‍රිය පුහුණුව',
+                        '16. ගස් වර්ග 15',
+                        '17. සුරුබුහුටිකම හා නිසි පිළිවෙළ 2',
+                        '18. ප්‍රථමාධාර 2',
+                        '19. තොරතුරු තාක්ෂණ දැනුම 1',
+                        '20. සම්බන්ධීකරණ භාෂා කුසලතා 1',
+                        '21. යහපත් පුරුදු 2',
+                        '22. කඳවුරු රාත්‍රී දෙක',
+                        '23. කි.මී. 12 එක් දින පාගමන',
+                        'මාස 6ක සේවය'
+                    ],
+                    proficiencyBadges: [
+                        'පසන් නිවැසි (J.M 01 / S.M 01)',
+                        'වෙනත් කාණ්ඩයක පදක්කම 1 (කඳවුරු ශිල්ප/මහජන සේවා හැර)',
+                        'වෙනත් කාණ්ඩයක පදක්කම 2 (කඳවුරු ශිල්ප/මහජන සේවා හැර)',
+                        'අතිරේක පදක්කම් (උපරිම 06ක් දක්වා — කඳවුරු ශිල්ප/මහජන සේවා හැර)'
+                    ]
+                },
+                {
+                    id: 'chief-commissioners',
+                    name: 'ප්‍රධාන කොමසාරිස් ප්‍රදානය',
+                    badgeLabel: 'Stage 3 • සේවා කාලය මාස 9',
+                    targetTimeline: 'වයස අවු. 11යි මාස 3ට පෙර ආරම්භ කළ නොහැක • සේවා කාලය මාස 9',
+                    serviceMonths: 9,
+                    tasks: [
+                        '01. සකසුරුවම - ඉතිරි කිරීමේ ගිණුම',
+                        '02. කලා සහ විනෝදාංශ පිළිබඳ කුසලතා 1',
+                        '03. ගැට සහ වෙළීම් 2',
+                        '04. ගිනි මෙළවීමේ ක්‍රම',
+                        '05. පුරෝගාමී ව්‍යාපෘතිය 2',
+                        '06. පා සටහන්',
+                        '07. මාලිමාව හා සිතියම්කරණය 2',
+                        '08. උස, දුර, බර නිශ්චය කිරීම',
+                        '09. විවිධ උපකරණ භාවිතය',
+                        '10. පක්ෂීන් 10 දෙනෙකු අධ්‍යයනය කිරීම',
+                        '11. පිහිනීම/ විකල්ප දක්ෂතා',
+                        '12. සුරුබුහුටිකම සහ මනා පිළිවෙළ 3',
+                        '13. ප්‍රජා සෞඛ්‍යය 2',
+                        '14. මාර්ග නීති',
+                        '15. තොරතුරු තාක්ෂණ දැනුම 2',
+                        '16. අවට ප්‍රදේශය පිළිබඳ අවබෝධය 2',
+                        '17. බාලදක්ෂ අභිප්‍රාය ප්‍රකාශය හා මෙහෙවර ප්‍රකාශය',
+                        '18. ප්‍රථමාධාර 3',
+                        '19. හානියෙන් සුරක්ෂාව 9',
+                        '20. පරිසර ආරක්ෂණ ක්‍රියාකාරකම',
+                        '21. සම්බන්ධීකරණ භාෂා කුසලතා 2',
+                        '22. නවකයෙකු හඳුන්වා දීම',
+                        '23. කඳවුරු රාත්‍රී 2',
+                        '24. දිසා කොමසාරිස් පාගමන (22km)',
+                        'සේවා කාලය මාස 9'
+                    ],
+                    proficiencyBadges: [
+                        'මහජන සේවා — ප්‍රථමාධාර / ගිලන් සේවා',
+                        'මහජන සේවා — සත්තු සේවක / මහජන සෞඛ්‍ය',
+                        'කඳවුරු ශිල්පී පදක්කම',
+                        'අතිරේක ප්‍රවීණතා පදක්කම 04'
+                    ]
+                },
+                {
+                    id: 'prime-ministers',
+                    name: 'අග්‍රාමාත්‍ය බාලදක්ෂ ප්‍රදානය',
+                    badgeLabel: 'Stage 4 • මාස 9ක සේවය (බා.නා.)',
+                    targetTimeline: 'වයස අවු. 14 මාස 6න් පසුව • මාස 9ක සේවය (බා.නා.)',
+                    serviceMonths: 9,
+                    tasks: [
+                        '01. බාලදක්ෂ පොරොන්දුව හා බාලදක්ෂ නීතිය 2',
+                        '02. ජාත්‍යන්තර බාලදක්ෂ සංවිධානයෙහි ව්‍යුහය',
+                        '03. සකසුරුවම - ඉතිරි කිරීමේ ගිණුම 3',
+                        '04. ප්‍රජා හැඟීම් හා පොදු සම්පත් සුරැකීම',
+                        '05. කලා හා විනෝදාංශ කුසලතා 2',
+                        '06. භාජන රහිතව ආහාර පිසීම',
+                        '07. පිරිද්දීම්',
+                        '08. පුරෝගාමී කටයුතු 3',
+                        '09. කුඩාරම හා වෙනත් උපකරණ',
+                        '10. සුරුබුහුටිකම හා මනා පිළිවෙළ 4',
+                        '11. සමබල ආහාරය',
+                        '12. ඵලදායිතා සංකල්පය',
+                        '13. තොරතුරු තාක්ෂණ දැනුම 3',
+                        '14. සම්බන්ධීකරණ භාෂා කුසලතා 3',
+                        '15. මාලිමාව හා සිතියම්කරණය 3',
+                        '16. කඳවුරු මෙවලම්',
+                        '17. වික්‍රමාන්විත ක්‍රියා',
+                        '18. කාලය කළමනාකරණය කිරීම',
+                        '19. හානියෙන් සුරක්ෂාව 10',
+                        '20. කඳවුරු රාත්‍රී 4',
+                        '21. ප්‍රජා සේවා ව්‍යාපෘතිය',
+                        '22. කාර්යක්ෂමතා ප්‍රසාදනය',
+                        'මාස 9ක සේවය (බා.නා.)'
+                    ],
+                    proficiencyBadges: [
+                        'අධ්‍යාපන / සංස්කෘතික පදක්කම (ජ්‍යෙෂ්ඨ)',
+                        'ක්‍රීඩා පදක්කම (ජ්‍යෙෂ්ඨ)',
+                        'Farmer පදක්කම (ජ්‍යෙෂ්ඨ)',
+                        'මහජන සේවා — ප්‍රජා පාලක (ජ්‍යෙෂ්ඨ)',
+                        'කඳවුරු ශිල්පී — ධීරයා (ජ්‍යෙෂ්ඨ)'
+                    ]
+                },
+                {
+                    id: 'presidents-scout',
+                    name: 'ජනාධිපති බාලදක්ෂ ප්‍රදානය',
+                    badgeLabel: 'Highest Award • මාස 9ක සේවය',
+                    targetTimeline: 'වයස අවු. 16ට පෙර ආරම්භ කළ නොහැක • මාස 9ක සේවය',
+                    serviceMonths: 9,
+                    tasks: [
+                        '01. පොරොන්දුව හා නීතිය 3',
+                        '02. ලොග් පොත 2',
+                        '03. කලා හා විනෝදාංශ කුසලතා',
+                        '04. බාලදක්ෂ ශිල්පය',
+                        '05. පුරෝගාමී ව්‍යාපෘති 4',
+                        '06. හදිසි අවස්ථාවක දී ස්වභාවික විපතකදී නායකත්වය දැරීම',
+                        '07. සෞඛ්‍ය පුරුදු',
+                        '08. තොරතුරු තාක්ෂණ දැනුම 4',
+                        '09. සම්බන්ධීකරණ භාෂා කුසලතා 4',
+                        '10. හානියෙන් සුරක්ෂාව 11',
+                        '11. බාධක සහිත පාගමනක් සංවිධානය',
+                        '12. ප්‍රජා සේවා ව්‍යාපෘතිය',
+                        '13. කඳවුරු රාත්‍රී 4',
+                        'මාස 9ක සේවය'
+                    ],
+                    proficiencyBadges: [
+                        'ගෘහ ජීවිත අධ්‍යාපන — පසන් නිවැසි (ජ්‍යෙෂ්ඨ)',
+                        'මහජන සේවා — ගිලන් සේවා (ජ්‍යෙෂ්ඨ)',
+                        'මහජන සේවා — අතිරේක පදක්කම (ජ්‍යෙෂ්ඨ)',
+                        'සමාජීය — සංවිධායක (ජ්‍යෙෂ්ඨ)',
+                        'කඳවුරු ශිල්පී — ගබඩා පාලක (ජ්‍යෙෂ්ඨ)'
+                    ]
+                }
+            ],
+            scouts: [
+                {
+                    id: 1,
+                    admissionNo: '24589',
+                    name: 'K. D. Tharindu Perera',
+                    dob: '2011-06-15',
+                    grade: 'Grade 10',
+                    patrol: 'Paravi',
+                    currentStage: 'chief-commissioners',
+                    completedTasks: [
+                        '01. බාලදක්ෂ පොරොන්දුව හා බාලදක්ෂ නීතිය',
+                        '02. ජාතික ගීය',
+                        '03. බාලදක්ෂ සලකුණ සහ ආචාරය',
+                        '04. නිර්මාතෘවරයා',
+                        '05. නලා සංඥා සහ හස්ත සංඥා',
+                        '06. ගැට හා වෙළීම් 1',
+                        '07. සුරුබුහුටිකම හා නිසි පිළිවෙළ 1',
+                        '08. ලොග් පොත 1',
+                        '09. සරල සෞඛ්‍ය පුරුදු 1',
+                        '10. හානියෙන් සුරක්ෂාව 7',
+                        '11. සකසුරුවම හා ඉතිරි කිරීමේ ගිණුම 1',
+                        '12. යහපත් පුරුදු 1',
+                        '13. ප්‍රථමාධාර 1',
+                        '14. වන මං සලකුණු',
+                        'සේවා කාලය මාස 03',
+                        '01. ශ්‍රී ලංකා බාලදක්ෂ ව්‍යාපාරය',
+                        '02. ජාතික ධජය හා ජාතික සංකේත',
+                        '11. ගැට හා බැමි 2',
+                        '12. පුරෝගාමී ක්‍රියාකාරකම් 1',
+                        '22. කඳවුරු රාත්‍රී දෙක',
+                        '23. කි.මී. 12 එක් දින පාගමන',
+                        'මාස 6ක සේවය'
+                    ],
+                    completedBadges: [
+                        'පසන් නිවැසි (J.M 01 / S.M 01)',
+                        'වෙනත් කාණ්ඩයක පදක්කම 1 (කඳවුරු ශිල්ප/මහජන සේවා හැර)',
+                        'මහජන සේවා — ප්‍රථමාධාර / ගිලන් සේවා'
+                    ]
+                },
+                {
+                    id: 2,
+                    admissionNo: '24612',
+                    name: 'S. M. Senura Dilshan',
+                    dob: '2012-11-20',
+                    grade: 'Grade 9',
+                    patrol: 'Ukusu',
+                    currentStage: 'scout-award',
+                    completedTasks: [
+                        '01. බාලදක්ෂ පොරොන්දුව හා බාලදක්ෂ නීතිය',
+                        '02. ජාතික ගීය',
+                        '03. බාලදක්ෂ සලකුණ සහ ආචාරය',
+                        '06. ගැට හා වෙළීම් 1',
+                        '13. ප්‍රථමාධාර 1',
+                        'සේවා කාලය මාස 03'
+                    ],
+                    completedBadges: [
+                        'පසන් නිවැසි (J.M 01 / S.M 01)'
+                    ]
+                },
+                {
+                    id: 3,
+                    admissionNo: '24704',
+                    name: 'R. A. Chamath Fernando',
+                    dob: '2014-08-10',
+                    grade: 'Grade 7',
+                    patrol: 'Salalihini',
+                    currentStage: 'membership',
+                    completedTasks: [
+                        '01. බාලදක්ෂ පොරොන්දුව හා බාලදක්ෂ නීතිය',
+                        '02. ජාතික ගීය'
+                    ],
+                    completedBadges: []
+                }
+            ]
+        };
+
+        let db = null;
+        let auth = null;
+        let cloudDocRef = null;
+        let currentUser = null;
+        let isApplyingCloudSnapshot = false;
+
+        function setCloudSyncUI(status, text) {
+            const badge = document.getElementById('cloud-sync-badge');
+            const icon = document.getElementById('cloud-sync-icon');
+            const label = document.getElementById('cloud-sync-text');
+            if (!badge || !icon || !label) return;
+
+            label.textContent = text;
+            badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ';
+
+            if (status === 'live') {
+                badge.className += 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                icon.className = 'fa-solid fa-cloud-check text-emerald-600';
+            } else if (status === 'saving') {
+                badge.className += 'bg-amber-50 text-amber-800 border-amber-200';
+                icon.className = 'fa-solid fa-arrows-rotate fa-spin text-amber-600';
+            } else {
+                badge.className += 'bg-slate-100 text-slate-600 border-slate-200';
+                icon.className = 'fa-solid fa-cloud-arrow-up text-slate-500';
+            }
+        }
+
+        function loadLocalTrackerData() {
+            let syncPw = DEFAULT_PW;
+            let syncLogo = DEFAULT_LOGO;
+            try {
+                const mainRaw = localStorage.getItem(MAIN_PORTAL_STORAGE_KEY);
+                if (mainRaw) {
+                    const mainParsed = JSON.parse(mainRaw);
+                    if (mainParsed.troopPassword) syncPw = mainParsed.troopPassword;
+                    if (mainParsed.logoSrc) syncLogo = mainParsed.logoSrc;
+                }
+            } catch {}
+
+            try {
+                const raw = localStorage.getItem(TRACKER_STORAGE_KEY);
+                if (!raw) {
+                    const init = structuredClone(defaultTrackerData);
+                    init.troopPassword = syncPw;
+                    init.logoSrc = syncLogo;
+                    return init;
+                }
+                const parsed = JSON.parse(raw);
+                return {
+                    ...structuredClone(defaultTrackerData),
+                    ...parsed,
+                    troopPassword: parsed.troopPassword || syncPw,
+                    logoSrc: parsed.logoSrc || syncLogo
+                };
+            } catch {
+                return structuredClone(defaultTrackerData);
+            }
+        }
+
+        let trackerData = loadLocalTrackerData();
+        let isTroopUnlocked = false;
+        let isLeaderUnlocked = false;
+        let selectedScoutAdmission = '';
+        let onlyShowAtRisk = false;
+
+        function refreshAllViews() {
+            applyLogo();
+            renderHeroStagePills();
+            if (isTroopUnlocked) {
+                updateTroopKPIs();
+                populateScoutDatalist();
+                renderStageOverview();
+                if (!selectedScoutAdmission && trackerData.scouts.length > 0) {
+                    selectedScoutAdmission = trackerData.scouts[0].admissionNo;
+                }
+                if (selectedScoutAdmission) {
+                    renderScoutProgressByAdmission(selectedScoutAdmission);
+                }
+            }
+            if (isLeaderUnlocked && !leaderWorkspaceModal.classList.contains('hidden')) {
+                populateStageSelects();
+                renderLeaderScoutEditor();
+                renderStagesConfig();
+            }
+        }
+
+        async function persistTrackerData() {
+            try {
+                localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(trackerData));
+            } catch {}
+
+            if (!db || !cloudDocRef || !currentUser || isApplyingCloudSnapshot) return;
+
+            try {
+                setCloudSyncUI('saving', 'Syncing...');
+                await setDoc(cloudDocRef, {
+                    payloadJson: JSON.stringify(trackerData),
+                    updatedAt: Date.now(),
+                    updatedBy: currentUser.uid
+                }, { merge: true });
+                setCloudSyncUI('live', 'Live Cloud Synced');
+            } catch (err) {
+                console.error('Cloud save failed:', err);
+                setCloudSyncUI('offline', 'Local Cache');
+            }
+        }
+
+        async function initCloudBackend() {
+            try {
+                let firebaseConfig = null;
+                let appId = '6th-moratuwa-scout-tracker';
+
+                if (typeof __firebase_config !== 'undefined') {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                    if (typeof __app_id !== 'undefined' && __app_id) {
+                        appId = __app_id;
+                    }
+                } else if (PUBLIC_FIREBASE_CONFIG && PUBLIC_FIREBASE_CONFIG.apiKey) {
+                    firebaseConfig = PUBLIC_FIREBASE_CONFIG;
+                }
+
+                if (!firebaseConfig) {
+                    setCloudSyncUI('offline', 'Preview Mode');
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                cloudDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'scout_tracker_state', 'troop_6th_moratuwa');
+
+                const initialSnap = await getDoc(cloudDocRef);
+                if (!initialSnap.exists()) {
+                    await setDoc(cloudDocRef, {
+                        payloadJson: JSON.stringify(trackerData),
+                        updatedAt: Date.now(),
+                        updatedBy: currentUser.uid
+                    });
+                }
+
+                onSnapshot(cloudDocRef, (snap) => {
+                    if (!snap.exists()) return;
+                    const docData = snap.data();
+                    if (!docData || !docData.payloadJson) return;
+
+                    try {
+                        const parsed = JSON.parse(docData.payloadJson);
+                        isApplyingCloudSnapshot = true;
+                        trackerData = {
+                            ...structuredClone(defaultTrackerData),
+                            ...parsed,
+                            stages: Array.isArray(parsed.stages) && parsed.stages.length > 0 ? parsed.stages : structuredClone(defaultTrackerData.stages),
+                            scouts: Array.isArray(parsed.scouts) ? parsed.scouts : structuredClone(defaultTrackerData.scouts)
+                        };
+                        localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(trackerData));
+                        refreshAllViews();
+                        setCloudSyncUI('live', 'Live Cloud Synced');
+                    } catch (e) {
+                        console.error('Failed parsing cloud snapshot:', e);
+                    } finally {
+                        isApplyingCloudSnapshot = false;
+                    }
+                }, (err) => {
+                    console.error('Live snapshot error:', err);
+                    setCloudSyncUI('offline', 'Local Cache');
+                });
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                setCloudSyncUI('offline', 'Local Cache');
+            }
+        }
+
+        function applyLogo() {
+            const src = trackerData.logoSrc || DEFAULT_LOGO;
+            document.querySelectorAll('[data-troop-logo]').forEach(img => { img.src = src; });
+        }
+
+        function syncLeaderBody() {
+            document.body.classList.toggle('leader-unlocked', isLeaderUnlocked);
+            const label = document.getElementById('header-leader-label');
+            const icon = document.getElementById('header-leader-icon');
+            if (isLeaderUnlocked) {
+                label.textContent = 'Leader Unlocked';
+                icon.className = 'fa-solid fa-lock-open text-[11px]';
+            } else {
+                label.textContent = 'Leader / Admin Mode';
+                icon.className = 'fa-solid fa-user-shield text-[11px]';
+            }
+        }
+
+        function renderHeroStagePills() {
+            const wrap = document.getElementById('hero-stage-pills');
+            wrap.innerHTML = trackerData.stages.map((st, idx) => `
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-pwc-goldLight border border-white/15">
+                    ${idx + 1}. ${st.name}
+                </span>
+            `).join('');
+        }
+
+        function formatYearsMonths(totalMonths) {
+            const clamped = Math.max(0, Math.round(totalMonths));
+            const yrs = Math.floor(clamped / 12);
+            const mos = clamped % 12;
+            if (yrs === 0) return `මාස ${mos}`;
+            if (mos === 0) return `අවු. ${yrs}`;
+            return `අවු. ${yrs} මාස ${mos}`;
+        }
+
+        function analyzeScoutAgeAndTime(scout, currentStageIdx) {
+            const remainingServiceMonths = trackerData.stages
+                .slice(currentStageIdx)
+                .reduce((sum, st) => sum + (Number(st.serviceMonths) || 0), 0);
+
+            if (!scout.dob) {
+                return {
+                    hasDob: false,
+                    remainingServiceMonths,
+                    ageLabel: 'DOB ඇතුළත් කර නැත',
+                    timeLeftTo18Label: 'වයස 18ට ඇති කාලය බැලීමට DOB එක් කරන්න',
+                    statusText: `ඉතිරි අවම සේවා කාලය: මාස ${remainingServiceMonths} (අවු. 18ට පෙර සම්පූර්ණ කළ යුතුයි)`,
+                    statusClass: 'bg-slate-50 border-slate-200 text-slate-700'
+                };
+            }
+
+            const birth = new Date(`${scout.dob}T00:00:00`);
+            if (Number.isNaN(birth.getTime())) {
+                return {
+                    hasDob: false,
+                    remainingServiceMonths,
+                    ageLabel: 'වලංගු නොවන DOB',
+                    timeLeftTo18Label: '',
+                    statusText: `ඉතිරි අවම සේවා කාලය: මාස ${remainingServiceMonths}`,
+                    statusClass: 'bg-slate-50 border-slate-200 text-slate-700'
+                };
+            }
+
+            const now = new Date();
+            let ageMonths = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+            if (now.getDate() < birth.getDate()) ageMonths -= 1;
+            ageMonths = Math.max(0, ageMonths);
+
+            const eighteenDate = new Date(birth.getFullYear() + 18, birth.getMonth(), birth.getDate());
+            let monthsLeftTo18 = (eighteenDate.getFullYear() - now.getFullYear()) * 12 + (eighteenDate.getMonth() - now.getMonth());
+            if (eighteenDate.getDate() < now.getDate()) monthsLeftTo18 -= 1;
+
+            const ageLabel = formatYearsMonths(ageMonths);
+
+            if (monthsLeftTo18 <= 0) {
+                return {
+                    hasDob: true,
+                    remainingServiceMonths,
+                    ageLabel,
+                    timeLeftTo18Label: 'වයස අවුරුදු 18 සම්පූර්ණ වී ඇත',
+                    statusText: 'වයස අවු. 18 ඉක්මවා ඇති බැවින් නව Award/Stage සඳහා කාලය අවසන්ය.',
+                    statusClass: 'bg-red-50 border-red-200 text-red-900'
+                };
+            }
+
+            const bufferMonths = monthsLeftTo18 - remainingServiceMonths;
+            const timeLeftTo18Label = formatYearsMonths(monthsLeftTo18);
+
+            if (bufferMonths < 0) {
+                return {
+                    hasDob: true,
+                    remainingServiceMonths,
+                    ageLabel,
+                    timeLeftTo18Label,
+                    statusText: `අවදානම්! ඉතිරි සේවා කාලය (මාස ${remainingServiceMonths}), වයස 18ට ඇති කාලයට (${timeLeftTo18Label}) වඩා මාස ${Math.abs(bufferMonths)}ක් වැඩියි.`,
+                    statusClass: 'bg-red-50 border-red-300 text-red-900'
+                };
+            }
+
+            if (bufferMonths <= 9) {
+                return {
+                    hasDob: true,
+                    remainingServiceMonths,
+                    ageLabel,
+                    timeLeftTo18Label,
+                    statusText: `වේගවත්ව සම්පූර්ණ කළ යුතුයි! ඉතිරි සේවා කාලය මාස ${remainingServiceMonths}යි • අතිරේක කාලය මාස ${bufferMonths}ක් පමණි.`,
+                    statusClass: 'bg-amber-50 border-amber-300 text-amber-950'
+                };
+            }
+
+            return {
+                hasDob: true,
+                remainingServiceMonths,
+                ageLabel,
+                timeLeftTo18Label,
+                statusText: `ප්‍රමාණවත් කාලයක් ඇත! ඉතිරි සේවා කාලය මාස ${remainingServiceMonths}යි • වයස 18ට පෙර අතිරේක කාලය ${formatYearsMonths(bufferMonths)}ක් ඇත.`,
+                statusClass: 'bg-emerald-50 border-emerald-200 text-emerald-900'
+            };
+        }
+
+        function calculateScoutCompletion(scout) {
+            const currentStageIdx = Math.max(0, trackerData.stages.findIndex(st => st.id === scout.currentStage));
+            const currentStageObj = trackerData.stages[currentStageIdx] || trackerData.stages[0];
+
+            const curTasks = currentStageObj ? (currentStageObj.tasks || []) : [];
+            const curBadges = currentStageObj ? (currentStageObj.proficiencyBadges || []) : [];
+            const curTotal = curTasks.length + curBadges.length;
+            const curDoneTasks = curTasks.filter(t => (scout.completedTasks || []).includes(t)).length;
+            const curDoneBadges = curBadges.filter(b => (scout.completedBadges || []).includes(b)).length;
+            const curDone = curDoneTasks + curDoneBadges;
+            const currentAwardPct = curTotal > 0 ? Math.round((curDone / curTotal) * 100) : 0;
+
+            let cumulativeDone = 0;
+            let grandTotal = 0;
+
+            trackerData.stages.forEach((st, idx) => {
+                const stTasks = st.tasks || [];
+                const stBadges = st.proficiencyBadges || [];
+                const stTotal = stTasks.length + stBadges.length;
+                grandTotal += stTotal;
+
+                if (idx < currentStageIdx) {
+                    cumulativeDone += stTotal;
+                } else if (idx === currentStageIdx) {
+                    cumulativeDone += curDone;
+                }
+            });
+
+            const presidentsPathPct = grandTotal > 0 ? Math.round((cumulativeDone / grandTotal) * 100) : 0;
+            const nextStage = (currentStageIdx >= 0 && currentStageIdx < trackerData.stages.length - 1)
+                ? trackerData.stages[currentStageIdx + 1]
+                : null;
+
+            return {
+                currentStageIdx,
+                currentStageName: currentStageObj ? currentStageObj.name : 'සාමාජික පදක්කම',
+                currentAwardPct,
+                curDone,
+                curTotal,
+                presidentsPathPct,
+                cumulativeDone,
+                grandTotal,
+                nextStage,
+                stageRemainingTasks: curTasks.filter(t => !(scout.completedTasks || []).includes(t)),
+                stageRemainingBadges: curBadges.filter(b => !(scout.completedBadges || []).includes(b)),
+                stageCompletedTasks: curTasks.filter(t => (scout.completedTasks || []).includes(t)),
+                stageCompletedBadges: curBadges.filter(b => (scout.completedBadges || []).includes(b)),
+                ageInfo: analyzeScoutAgeAndTime(scout, currentStageIdx)
+            };
+        }
+
+        function updateTroopKPIs() {
+            const total = trackerData.scouts.length;
+            const seniorStages = ['chief-commissioners', 'prime-ministers', 'presidents-scout'];
+            const seniorCount = trackerData.scouts.filter(s => seniorStages.includes(s.currentStage)).length;
+            const pctList = trackerData.scouts.map(s => calculateScoutCompletion(s).presidentsPathPct);
+            const atRiskCount = pctList.filter(p => p < 35).length;
+            const avgPct = total > 0 ? Math.round(pctList.reduce((a, b) => a + b, 0) / total) : 0;
+
+            document.getElementById('kpi-total-scouts').textContent = total;
+            document.getElementById('kpi-senior-track').textContent = seniorCount;
+            document.getElementById('kpi-at-risk').textContent = atRiskCount;
+            document.getElementById('kpi-avg-pct').textContent = `${avgPct}%`;
+        }
+
+        function setTroopUnlockedState(unlocked) {
+            isTroopUnlocked = unlocked;
+            document.getElementById('troop-gate-wall').classList.toggle('hidden', unlocked);
+            document.getElementById('tracker-workspace').classList.toggle('hidden', !unlocked);
+            document.getElementById('session-status-badge').classList.toggle('hidden', !unlocked);
+            document.getElementById('troop-kpi-strip').classList.toggle('hidden', !unlocked);
+            if (unlocked) {
+                refreshAllViews();
+            }
+        }
+
+        document.getElementById('troop-access-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('troop-access-input').value.trim();
+            const expected = (trackerData.troopPassword || DEFAULT_PW).trim();
+            if (entered === expected) {
+                document.getElementById('troop-access-error').classList.add('hidden');
+                setTroopUnlockedState(true);
+            } else {
+                document.getElementById('troop-access-error').classList.remove('hidden');
+            }
+        });
+
+        function populateScoutDatalist() {
+            const dl = document.getElementById('scout-datalist');
+            dl.innerHTML = trackerData.scouts.map(s =>
+                `<option value="${escapeAttr(s.admissionNo)}">${escapeAttr(s.admissionNo)} — ${escapeAttr(s.name)} (${escapeAttr(s.patrol)})</option>`
+            ).join('');
+        }
+
+        function quickSelectScout(admNo) {
+            document.getElementById('lookup-admission-input').value = admNo;
+            renderScoutProgressByAdmission(admNo);
+        }
+
+        document.getElementById('scout-lookup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = document.getElementById('lookup-admission-input').value.trim();
+            renderScoutProgressByAdmission(q);
+        });
+
+        function renderScoutProgressByAdmission(query) {
+            const resultBox = document.getElementById('scout-progress-result');
+            const norm = String(query || '').toLowerCase().trim();
+            const scout = trackerData.scouts.find(s =>
+                s.admissionNo.toLowerCase() === norm ||
+                s.name.toLowerCase().includes(norm)
+            );
+
+            resultBox.classList.remove('hidden');
+
+            if (!scout) {
+                resultBox.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-sinhala">
+                        "<strong>${escapeHtml(query)}</strong>" Admission No හෝ නම සඳහා Scout record එකක් හමු නොවීය. Leader කෙනෙකු හරහා Scout add කරන්න.
+                    </div>
+                `;
+                return;
+            }
+
+            selectedScoutAdmission = scout.admissionNo;
+            const stageObj = trackerData.stages.find(st => st.id === scout.currentStage) || trackerData.stages[0];
+            const stats = calculateScoutCompletion(scout);
+
+            const stageLadderHTML = trackerData.stages.map((st, i) => {
+                const currentIdx = trackerData.stages.findIndex(x => x.id === scout.currentStage);
+                const isDone = i < currentIdx;
+                const isCurrent = st.id === scout.currentStage;
+                const cls = isCurrent
+                    ? 'bg-pwc-maroon text-white border-pwc-maroon shadow-sm'
+                    : isDone
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : 'bg-slate-50 text-slate-500 border-slate-200';
+                return `
+                    <div class="px-3.5 py-2.5 rounded-xl border ${cls} text-xs space-y-1">
+                        <div class="font-bold flex items-center justify-between gap-2">
+                            <span>${i + 1}. ${escapeHtml(st.name)}</span>
+                            <span>${isCurrent ? 'Current' : isDone ? 'Completed' : 'Remaining'}</span>
+                        </div>
+                        <div class="text-[10px] opacity-85">${escapeHtml(st.targetTimeline || '')}</div>
+                    </div>
+                `;
+            }).join('');
+
+            resultBox.innerHTML = `
+                <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-pwc-maroon text-pwc-gold text-xs font-extrabold">Admission #${escapeHtml(scout.admissionNo)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-scout-purple/10 text-scout-purple text-xs font-bold">${escapeHtml(scout.patrol || 'Troop')} Patrol</span>
+                                <span class="text-xs text-slate-500 font-semibold">${escapeHtml(scout.grade || '')}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold">Age: ${escapeHtml(stats.ageInfo.ageLabel)}</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(scout.name)}</h3>
+                            <p class="text-xs sm:text-sm font-bold text-pwc-maroon font-sinhala">
+                                දැනට සිටින ප්‍රදානය: <span class="underline">${escapeHtml(stageObj ? stageObj.name : 'සාමාජික පදක්කම')}</span>
+                                ${stats.nextStage
+                                    ? `<span class="ml-2 text-xs font-semibold text-scout-purple">• ඊළඟ ඉලක්කය: ${escapeHtml(stats.nextStage.name)}</span>`
+                                    : `<span class="ml-2 text-xs font-extrabold text-emerald-700">• Highest Award Stage Reached!</span>`
+                                }
+                            </p>
+                            ${stageObj && stageObj.targetTimeline ? `<p class="text-[11px] font-semibold text-slate-600">${escapeHtml(stageObj.targetTimeline)}</p>` : ''}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-[460px]">
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-extrabold">
+                                    <span class="text-slate-700 font-sinhala">දැනට සිටින ප්‍රදානයේ ප්‍රගතිය</span>
+                                    <span class="text-pwc-maroon text-sm">${stats.currentAwardPct}%</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-pwc-maroon to-pwc-gold transition-all duration-500" style="width:${stats.currentAwardPct}%"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-500">${stats.curDone} of ${stats.curTotal} in ${escapeHtml(stats.currentStageName)}</p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-2xl border border-scout-purple/30 space-y-2">
+                                <div class="flex items-center justify-between text-[11px] font-extrabold">
+                                    <span class="text-scout-purple font-sinhala">ජනාධිපති ප්‍රදානයට ප්‍රගතිය</span>
+                                    <span class="text-scout-purple text-sm">${stats.presidentsPathPct}%</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-purple-50 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-scout-purple to-pwc-gold transition-all duration-500" style="width:${stats.presidentsPathPct}%"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-500">${stats.cumulativeDone} of ${stats.grandTotal} across all 5 awards</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Age 18 & Service Timeline Checker Card -->
+                    <div class="p-4 rounded-2xl border ${stats.ageInfo.statusClass} flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                        <div class="space-y-1 font-sinhala">
+                            <div class="font-extrabold flex items-center gap-2">
+                                <i class="fa-solid fa-hourglass-end"></i>
+                                <span>වයස අවුරුදු 18 සීමාව &amp; සේවා කාල විශ්ලේෂණය</span>
+                            </div>
+                            <p>${escapeHtml(stats.ageInfo.statusText)}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0 font-bold">
+                            <span class="px-3 py-1.5 rounded-xl bg-white/80 border border-current/20">
+                                වයස 18ට තව: ${escapeHtml(stats.ageInfo.timeLeftTo18Label || 'N/A')}
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/80 border border-current/20">
+                                ඉතිරි සේවා කාලය: මාස ${stats.ageInfo.remainingServiceMonths}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 5 Stages Stepper -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        ${stageLadderHTML}
+                    </div>
+
+                    <!-- Current Stage Only: Remaining vs Completed Breakdown -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-2xl p-5 border border-amber-200 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-sm font-extrabold text-amber-900 font-sinhala">
+                                    <i class="fa-solid fa-hourglass-half mr-1.5 text-amber-600"></i> ${escapeHtml(stats.currentStageName)} — ඉතුරු දේවල්
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold shrink-0">
+                                    ${stats.stageRemainingTasks.length + stats.stageRemainingBadges.length} left
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-[11px] font-extrabold uppercase text-slate-500">අවශ්‍යතා &amp; සේවා කාල ඉතුරු ඒවා</div>
+                                ${stats.stageRemainingTasks.length === 0
+                                    ? `<p class="text-xs text-emerald-700 font-semibold">All award tasks in ${escapeHtml(stats.currentStageName)} completed!</p>`
+                                    : `<ul class="space-y-1.5 text-xs text-slate-700 max-h-60 overflow-y-auto pr-1">
+                                        ${stats.stageRemainingTasks.map(t => `<li class="flex items-start gap-2"><i class="fa-regular fa-square text-amber-600 mt-0.5 shrink-0"></i><span>${escapeHtml(t)}</span></li>`).join('')}
+                                    </ul>`
+                                }
+                            </div>
+
+                            <div class="space-y-2 pt-2 border-t border-slate-100">
+                                <div class="text-[11px] font-extrabold uppercase text-slate-500">මෙම ප්‍රදානයේ ඉතුරු ප්‍රවීණතා පදක්කම්</div>
+                                ${stats.stageRemainingBadges.length === 0
+                                    ? `<p class="text-xs text-emerald-700 font-semibold">All proficiency badges for ${escapeHtml(stats.currentStageName)} earned!</p>`
+                                    : `<div class="flex flex-wrap gap-1.5">
+                                        ${stats.stageRemainingBadges.map(b => `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold">${escapeHtml(b)}</span>`).join('')}
+                                    </div>`
+                                }
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-emerald-200 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-sm font-extrabold text-emerald-900 font-sinhala">
+                                    <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i> ${escapeHtml(stats.currentStageName)} — සම්පූර්ණ කළ දේවල්
+                                </h4>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold shrink-0">
+                                    ${stats.stageCompletedTasks.length + stats.stageCompletedBadges.length} done
+                                </span>
+                            </div>
+
+                            <div class="space-y-2">
+                                <div class="text-[11px] font-extrabold uppercase text-slate-500">සම්පූර්ණ කළ අවශ්‍යතා &amp; සේවා කාල</div>
+                                ${stats.stageCompletedTasks.length === 0
+                                    ? `<p class="text-xs text-slate-400">No award tasks marked in ${escapeHtml(stats.currentStageName)} yet.</p>`
+                                    : `<ul class="space-y-1.5 text-xs text-slate-700 max-h-60 overflow-y-auto pr-1">
+                                        ${stats.stageCompletedTasks.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-0.5 shrink-0"></i><span>${escapeHtml(t)}</span></li>`).join('')}
+                                    </ul>`
+                                }
+                            </div>
+
+                            <div class="space-y-2 pt-2 border-t border-slate-100">
+                                <div class="text-[11px] font-extrabold uppercase text-slate-500">මෙම ප්‍රදානයේ සමත් කළ ප්‍රවීණතා පදක්කම්</div>
+                                ${stats.stageCompletedBadges.length === 0
+                                    ? `<p class="text-xs text-slate-400">No proficiency badges marked in ${escapeHtml(stats.currentStageName)} yet.</p>`
+                                    : `<div class="flex flex-wrap gap-1.5">
+                                        ${stats.stageCompletedBadges.map(b => `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold"><i class="fa-solid fa-medal mr-1"></i>${escapeHtml(b)}</span>`).join('')}
+                                    </div>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleAtRiskOverview() {
+            onlyShowAtRisk = !onlyShowAtRisk;
+            const btn = document.getElementById('filter-at-risk-btn');
+            const lbl = document.getElementById('at-risk-btn-label');
+            if (onlyShowAtRisk) {
+                btn.classList.remove('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                btn.classList.add('bg-amber-500', 'text-white', 'border-amber-600');
+                lbl.textContent = 'Showing Needs Follow-up (<35%) • Reset';
+            } else {
+                btn.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+                btn.classList.remove('bg-amber-500', 'text-white', 'border-amber-600');
+                lbl.textContent = 'Show Needs Follow-up (<35%)';
+            }
+            renderStageOverview();
+        }
+
+        async function promoteScoutToNextStage(scoutId) {
+            if (!isLeaderUnlocked) {
+                openLeaderLoginModal();
+                return;
+            }
+            const scout = trackerData.scouts.find(s => s.id === scoutId);
+            if (!scout) return;
+            const idx = trackerData.stages.findIndex(st => st.id === scout.currentStage);
+            if (idx >= 0 && idx < trackerData.stages.length - 1) {
+                scout.currentStage = trackerData.stages[idx + 1].id;
+                refreshAllViews();
+                await persistTrackerData();
+            }
+        }
+
+        function renderStageOverview() {
+            const grid = document.getElementById('stage-overview-grid');
+            grid.innerHTML = trackerData.stages.map((st, stIdx) => {
+                let members = trackerData.scouts.filter(s => s.currentStage === st.id);
+                if (onlyShowAtRisk) {
+                    members = members.filter(m => calculateScoutCompletion(m).presidentsPathPct < 35);
+                }
+                const hasNextStage = stIdx < trackerData.stages.length - 1;
+
+                return `
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-pwc-maroon/10 text-pwc-maroon">${escapeHtml(st.badgeLabel || 'Award')}</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-scout-purple text-white text-xs font-extrabold">${members.length} Scouts</span>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-1.5">${escapeHtml(st.name)}</h3>
+                                ${st.targetTimeline ? `<p class="text-[10px] font-semibold text-slate-500 mt-1">${escapeHtml(st.targetTimeline)}</p>` : ''}
+                            </div>
+
+                            <div class="space-y-2">
+                                ${members.length === 0
+                                    ? `<p class="text-xs text-slate-400 italic py-2">${onlyShowAtRisk ? 'No scouts under 35% here.' : 'No scouts in this stage currently.'}</p>`
+                                    : members.map(m => {
+                                        const stStats = calculateScoutCompletion(m);
+                                        const isLow = stStats.presidentsPathPct < 35;
+                                        return `
+                                            <div class="p-2.5 rounded-xl bg-white border ${isLow ? 'border-amber-300' : 'border-slate-200'} hover:border-pwc-maroon transition space-y-1.5">
+                                                <button type="button" onclick="quickSelectScout('${escapeAttr(m.admissionNo)}'); document.getElementById('scout-lookup-form').scrollIntoView({behavior:'smooth'});" class="w-full text-left space-y-1">
+                                                    <div class="flex items-center justify-between text-xs font-bold text-slate-900">
+                                                        <span class="truncate">${escapeHtml(m.name)}</span>
+                                                        <span class="text-[11px] ${isLow ? 'text-amber-700' : 'text-pwc-maroon'} shrink-0 ml-1">${stStats.currentAwardPct}%</span>
+                                                    </div>
+                                                    <div class="text-[10px] text-slate-500 flex items-center justify-between">
+                                                        <span>#${escapeHtml(m.admissionNo)} • ${escapeHtml(m.patrol || '')}</span>
+                                                        <span>${escapeHtml(stStats.ageInfo.hasDob ? stStats.ageInfo.ageLabel : (m.grade || ''))}</span>
+                                                    </div>
+                                                </button>
+                                                ${hasNextStage ? `
+                                                    <button data-leader-only type="button" onclick="promoteScoutToNextStage(${m.id})" class="w-full py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold transition">
+                                                        <i class="fa-solid fa-angles-up mr-1"></i> Promote to ${escapeHtml(trackerData.stages[stIdx + 1].name)}
+                                                    </button>
+                                                ` : ''}
+                                            </div>
+                                        `;
+                                    }).join('')
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const leaderLoginModal = document.getElementById('leader-login-modal');
+        const leaderWorkspaceModal = document.getElementById('leader-workspace-modal');
+
+        function openLeaderLoginModal() {
+            if (isLeaderUnlocked) {
+                openLeaderWorkspace('overview');
+                return;
+            }
+            document.getElementById('leader-password-input').value = '';
+            document.getElementById('leader-login-error').classList.add('hidden');
+            leaderLoginModal.classList.remove('hidden');
+            leaderLoginModal.classList.add('flex');
+            setTimeout(() => document.getElementById('leader-password-input').focus(), 60);
+        }
+
+        function closeLeaderLoginModal() {
+            leaderLoginModal.classList.add('hidden');
+            leaderLoginModal.classList.remove('flex');
+        }
+
+        function lockLeaderMode() {
+            isLeaderUnlocked = false;
+            syncLeaderBody();
+            closeLeaderWorkspace();
+        }
+
+        document.getElementById('leader-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = document.getElementById('leader-password-input').value.trim();
+            const expected = (trackerData.troopPassword || DEFAULT_PW).trim();
+            if (entered === expected) {
+                isLeaderUnlocked = true;
+                syncLeaderBody();
+                closeLeaderLoginModal();
+                if (!isTroopUnlocked) setTroopUnlockedState(true);
+                openLeaderWorkspace('overview');
+            } else {
+                document.getElementById('leader-login-error').classList.remove('hidden');
+            }
+        });
+
+        function openLeaderWorkspace(tab = 'overview') {
+            if (!isLeaderUnlocked) {
+                openLeaderLoginModal();
+                return;
+            }
+            populateStageSelects();
+            switchLwTab(tab);
+            renderLeaderScoutEditor();
+            renderStagesConfig();
+            document.getElementById('settings-pw-input').value = trackerData.troopPassword || DEFAULT_PW;
+            leaderWorkspaceModal.classList.remove('hidden');
+            leaderWorkspaceModal.classList.add('flex');
+        }
+
+        function closeLeaderWorkspace() {
+            leaderWorkspaceModal.classList.add('hidden');
+            leaderWorkspaceModal.classList.remove('flex');
+        }
+
+        function switchLwTab(tab) {
+            document.querySelectorAll('.lw-tab').forEach(btn => {
+                const active = btn.getAttribute('data-lw-tab') === tab;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-pwc-maroon', active);
+                btn.classList.toggle('border-t', active);
+                btn.classList.toggle('border-x', active);
+                btn.classList.toggle('border-slate-200', active);
+                btn.classList.toggle('text-slate-600', !active);
+            });
+            document.querySelectorAll('.lw-content').forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `lw-tab-${tab}`);
+            });
+        }
+
+        document.querySelectorAll('.lw-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchLwTab(btn.getAttribute('data-lw-tab')));
+        });
+
+        function populateStageSelects() {
+            const filterSel = document.getElementById('leader-filter-stage');
+            const currentFilter = filterSel.value || 'all';
+            filterSel.innerHTML = `<option value="all">All 5 Award Stages</option>` +
+                trackerData.stages.map(st => `<option value="${st.id}">${escapeHtml(st.name)}</option>`).join('');
+            filterSel.value = currentFilter;
+
+            const addSel = document.getElementById('new-ts-stage');
+            addSel.innerHTML = trackerData.stages.map(st => `<option value="${st.id}">${escapeHtml(st.name)}</option>`).join('');
+        }
+
+        document.getElementById('add-tracker-scout-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isLeaderUnlocked) return;
+            const adm = document.getElementById('new-ts-adm').value.trim();
+            const name = document.getElementById('new-ts-name').value.trim();
+            const dob = document.getElementById('new-ts-dob').value;
+            const grade = document.getElementById('new-ts-grade').value.trim();
+            const patrol = document.getElementById('new-ts-patrol').value.trim();
+            const stage = document.getElementById('new-ts-stage').value;
+            if (!adm || !name) return;
+
+            const existingIdx = trackerData.scouts.findIndex(s => s.admissionNo.toLowerCase() === adm.toLowerCase());
+            const newRecord = {
+                id: existingIdx >= 0 ? trackerData.scouts[existingIdx].id : Date.now(),
+                admissionNo: adm,
+                name,
+                dob: dob || (existingIdx >= 0 ? (trackerData.scouts[existingIdx].dob || '') : ''),
+                grade: grade || 'Grade 6',
+                patrol: patrol || 'Troop',
+                currentStage: stage,
+                completedTasks: existingIdx >= 0 ? trackerData.scouts[existingIdx].completedTasks : [],
+                completedBadges: existingIdx >= 0 ? trackerData.scouts[existingIdx].completedBadges : []
+            };
+
+            if (existingIdx >= 0) {
+                trackerData.scouts[existingIdx] = newRecord;
+            } else {
+                trackerData.scouts.unshift(newRecord);
+            }
+
+            selectedScoutAdmission = adm;
+            refreshAllViews();
+            await persistTrackerData();
+            e.target.reset();
+            switchLwTab('overview');
+        });
+
+        function resolveStageId(rawStage) {
+            const val = String(rawStage || '').trim().toLowerCase();
+            if (!val) return trackerData.stages[0].id;
+            const byId = trackerData.stages.find(s => s.id.toLowerCase() === val);
+            if (byId) return byId.id;
+            const byName = trackerData.stages.find(s => s.name.toLowerCase().includes(val));
+            if (byName) return byName.id;
+            if (val.includes('1') || val.includes('member')) return 'membership';
+            if (val.includes('2') || val.includes('scout')) return 'scout-award';
+            if (val.includes('3') || val.includes('chief')) return 'chief-commissioners';
+            if (val.includes('4') || val.includes('prime') || val.includes('pm')) return 'prime-ministers';
+            if (val.includes('5') || val.includes('pres')) return 'presidents-scout';
+            return trackerData.stages[0].id;
+        }
+
+        function downloadScoutCsvTemplate() {
+            const sample = [
+                'Admission No,Full Name,DOB (YYYY-MM-DD),Grade,Patrol,Stage',
+                '24801,Kavindu Sandaruwan,2013-05-14,Grade 8,Paravi,scout-award',
+                '24802,Dineth Prabodha,2014-02-20,Grade 7,Ukusu,membership',
+                '24803,Nethmi Silva,2012-09-10,Grade 9,Salalihini,chief-commissioners'
+            ].join('\n');
+            const blob = new Blob([sample], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = '6th_moratuwa_scouts_template.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function importBulkScouts() {
+            if (!isLeaderUnlocked) return;
+            const raw = document.getElementById('bulk-scouts-textarea').value || '';
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const statusEl = document.getElementById('bulk-import-status');
+
+            let importedCount = 0;
+            let updatedCount = 0;
+
+            lines.forEach((line, i) => {
+                const parts = line.includes('\t') ? line.split('\t') : line.split(',');
+                const adm = (parts[0] || '').trim();
+                const name = (parts[1] || '').trim();
+                if (!adm || !name) return;
+                if (i === 0 && adm.toLowerCase().includes('admission')) return;
+
+                const dob = (parts[2] || '').trim();
+                const grade = (parts[3] || '').trim() || 'Grade 6';
+                const patrol = (parts[4] || '').trim() || 'Troop';
+                const stageId = resolveStageId(parts[5] || '');
+
+                const existingIdx = trackerData.scouts.findIndex(s => s.admissionNo.toLowerCase() === adm.toLowerCase());
+                if (existingIdx >= 0) {
+                    trackerData.scouts[existingIdx] = {
+                        ...trackerData.scouts[existingIdx],
+                        admissionNo: adm,
+                        name,
+                        dob: dob || trackerData.scouts[existingIdx].dob || '',
+                        grade,
+                        patrol,
+                        currentStage: stageId
+                    };
+                    updatedCount++;
+                } else {
+                    trackerData.scouts.push({
+                        id: Date.now() + i,
+                        admissionNo: adm,
+                        name,
+                        dob,
+                        grade,
+                        patrol,
+                        currentStage: stageId,
+                        completedTasks: [],
+                        completedBadges: []
+                    });
+                    importedCount++;
+                }
+            });
+
+            if (importedCount + updatedCount === 0) {
+                statusEl.textContent = 'කිසිදු Scout row එකක් හමු නොවීය. Admission No සහ Name ඇතුළත් කර නැවත උත්සාහ කරන්න.';
+                return;
+            }
+
+            refreshAllViews();
+            await persistTrackerData();
+            statusEl.textContent = `සාර්ථකයි! අලුත් Scouts ${importedCount}ක් එක් විය, ${updatedCount}ක් යාවත්කාලීන විය (මුළු Scouts: ${trackerData.scouts.length}).`;
+            document.getElementById('bulk-scouts-textarea').value = '';
+        }
+
+        function renderLeaderScoutEditor() {
+            const q = (document.getElementById('leader-filter-search')?.value || '').toLowerCase().trim();
+            const stFilter = document.getElementById('leader-filter-stage')?.value || 'all';
+
+            const list = trackerData.scouts.filter(s => {
+                const matchStage = stFilter === 'all' || s.currentStage === stFilter;
+                const matchQuery = !q ||
+                    s.admissionNo.toLowerCase().includes(q) ||
+                    s.name.toLowerCase().includes(q) ||
+                    (s.patrol || '').toLowerCase().includes(q);
+                return matchStage && matchQuery;
+            });
+
+            const container = document.getElementById('leader-scouts-editor-list');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No scouts match the current filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(s => {
+                const stStats = calculateScoutCompletion(s);
+                const stageObj = trackerData.stages.find(st => st.id === s.currentStage) || trackerData.stages[0];
+                const stageTasks = stageObj ? (stageObj.tasks || []) : [];
+                const stageBadges = stageObj ? (stageObj.proficiencyBadges || []) : [];
+
+                const stageOptions = trackerData.stages.map(st =>
+                    `<option value="${st.id}" ${s.currentStage === st.id ? 'selected' : ''}>${escapeHtml(st.name)}</option>`
+                ).join('');
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-pwc-maroon text-pwc-gold text-[11px] font-extrabold">#${escapeHtml(s.admissionNo)}</span>
+                                    <span class="text-sm font-extrabold text-slate-900">${escapeHtml(s.name)}</span>
+                                    <span class="text-xs font-bold text-scout-purple">(Current Award: ${stStats.currentAwardPct}% • President's Path: ${stStats.presidentsPathPct}%)</span>
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(s.patrol || '')} • ${escapeHtml(s.grade || '')} • Age: ${escapeHtml(stStats.ageInfo.ageLabel)}</div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="date" id="dob-inp-${s.id}" value="${escapeAttr(s.dob || '')}" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                                <select id="stage-sel-${s.id}" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                                    ${stageOptions}
+                                </select>
+                                <button type="button" onclick="saveScoutProgressFromEditor(${s.id})" class="px-3.5 py-1.5 rounded-xl bg-pwc-maroon hover:bg-pwc-maroonDark text-white text-xs font-bold transition">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> Save Progress
+                                </button>
+                                <button type="button" onclick="deleteTrackerScout(${s.id})" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                <div class="font-extrabold text-slate-700 uppercase text-[11px]">${escapeHtml(stageObj ? stageObj.name : '')} — අවශ්‍යතා &amp; සේවා කාල</div>
+                                <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                                    ${stageTasks.length === 0
+                                        ? `<p class="text-slate-400">No tasks in this stage.</p>`
+                                        : stageTasks.map(t => {
+                                            const checked = (s.completedTasks || []).includes(t) ? 'checked' : '';
+                                            return `
+                                                <label class="flex items-start gap-2 cursor-pointer">
+                                                    <input type="checkbox" data-edit-task="${s.id}" data-task-val="${escapeAttr(t)}" ${checked} class="mt-0.5 rounded text-pwc-maroon focus:ring-pwc-maroon">
+                                                    <span class="text-slate-700">${escapeHtml(t)}</span>
+                                                </label>
+                                            `;
+                                        }).join('')
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                <div class="font-extrabold text-slate-700 uppercase text-[11px]">${escapeHtml(stageObj ? stageObj.name : '')} — ප්‍රවීණතා පදක්කම්</div>
+                                <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                                    ${stageBadges.length === 0
+                                        ? `<p class="text-slate-400">No proficiency badges in this stage.</p>`
+                                        : stageBadges.map(b => {
+                                            const checked = (s.completedBadges || []).includes(b) ? 'checked' : '';
+                                            return `
+                                                <label class="flex items-start gap-2 cursor-pointer">
+                                                    <input type="checkbox" data-edit-badge="${s.id}" data-badge-val="${escapeAttr(b)}" ${checked} class="mt-0.5 rounded text-scout-purple focus:ring-scout-purple">
+                                                    <span class="text-slate-700">${escapeHtml(b)}</span>
+                                                </label>
+                                            `;
+                                        }).join('')
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function saveScoutProgressFromEditor(scoutId) {
+            if (!isLeaderUnlocked) return;
+            const scout = trackerData.scouts.find(s => s.id === scoutId);
+            if (!scout) return;
+
+            const dobInp = document.getElementById(`dob-inp-${scoutId}`);
+            if (dobInp) scout.dob = dobInp.value;
+
+            const stageSel = document.getElementById(`stage-sel-${scoutId}`);
+            if (stageSel) scout.currentStage = stageSel.value;
+
+            const stageObj = trackerData.stages.find(st => st.id === scout.currentStage) || trackerData.stages[0];
+            const stageTaskSet = new Set(stageObj ? (stageObj.tasks || []) : []);
+            const stageBadgeSet = new Set(stageObj ? (stageObj.proficiencyBadges || []) : []);
+
+            const nextTasks = (scout.completedTasks || []).filter(t => !stageTaskSet.has(t));
+            document.querySelectorAll(`[data-edit-task="${scoutId}"]:checked`).forEach(cb => {
+                const val = cb.getAttribute('data-task-val');
+                if (val && !nextTasks.includes(val)) nextTasks.push(val);
+            });
+
+            const nextBadges = (scout.completedBadges || []).filter(b => !stageBadgeSet.has(b));
+            document.querySelectorAll(`[data-edit-badge="${scoutId}"]:checked`).forEach(cb => {
+                const val = cb.getAttribute('data-badge-val');
+                if (val && !nextBadges.includes(val)) nextBadges.push(val);
+            });
+
+            scout.completedTasks = nextTasks;
+            scout.completedBadges = nextBadges;
+
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function deleteTrackerScout(scoutId) {
+            if (!isLeaderUnlocked) return;
+            trackerData.scouts = trackerData.scouts.filter(s => s.id !== scoutId);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        function renderStagesConfig() {
+            const wrap = document.getElementById('leader-stages-config-list');
+            wrap.innerHTML = trackerData.stages.map(st => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-sm font-extrabold text-pwc-maroon">${escapeHtml(st.name)}</h4>
+                        <span class="text-[11px] font-bold text-slate-500">${(st.tasks || []).length} Requirements/Service • ${(st.proficiencyBadges || []).length} Badges</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="stage-timeline-inp-${st.id}" value="${escapeAttr(st.targetTimeline || '')}" placeholder="Age / Service period timeline" class="sm:col-span-2 px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
+                        <div class="flex gap-1.5">
+                            <input type="number" min="0" id="stage-months-inp-${st.id}" value="${Number(st.serviceMonths) || 0}" placeholder="Months" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs bg-white font-bold">
+                            <button type="button" onclick="saveStageTimeline('${st.id}')" class="flex-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">Save</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                            <div class="font-bold text-slate-700">අවශ්‍යතා &amp; සේවා කාල</div>
+                            <ul class="space-y-1 max-h-56 overflow-y-auto pr-1">
+                                ${(st.tasks || []).map((t, idx) => `
+                                    <li class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                                        <span>${escapeHtml(t)}</span>
+                                        <button type="button" onclick="removeStageTask('${st.id}', ${idx})" class="text-red-600 hover:text-red-800 font-bold shrink-0"><i class="fa-solid fa-xmark"></i></button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <div class="flex gap-1.5 pt-1">
+                                <input type="text" id="add-task-inp-${st.id}" placeholder="New requirement or service period..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                <button type="button" onclick="addStageTask('${st.id}')" class="px-3 py-1.5 rounded-lg bg-pwc-maroon text-white font-bold">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+                            <div class="font-bold text-slate-700">ප්‍රවීණතා පදක්කම්</div>
+                            <ul class="space-y-1 max-h-56 overflow-y-auto pr-1">
+                                ${(st.proficiencyBadges || []).map((b, idx) => `
+                                    <li class="flex items-center justify-between gap-2 bg-slate-50 px-2.5 py-1.5 rounded-lg">
+                                        <span>${escapeHtml(b)}</span>
+                                        <button type="button" onclick="removeStageBadge('${st.id}', ${idx})" class="text-red-600 hover:text-red-800 font-bold shrink-0"><i class="fa-solid fa-xmark"></i></button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <div class="flex gap-1.5 pt-1">
+                                <input type="text" id="add-badge-inp-${st.id}" placeholder="New proficiency badge..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+                                <button type="button" onclick="addStageBadge('${st.id}')" class="px-3 py-1.5 rounded-lg bg-scout-purple text-white font-bold">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function saveStageTimeline(stageId) {
+            if (!isLeaderUnlocked) return;
+            const inp = document.getElementById(`stage-timeline-inp-${stageId}`);
+            const mInp = document.getElementById(`stage-months-inp-${stageId}`);
+            const st = trackerData.stages.find(x => x.id === stageId);
+            if (!st || !inp) return;
+            st.targetTimeline = inp.value.trim();
+            if (mInp) st.serviceMonths = Math.max(0, parseInt(mInp.value, 10) || 0);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function addStageTask(stageId) {
+            if (!isLeaderUnlocked) return;
+            const inp = document.getElementById(`add-task-inp-${stageId}`);
+            const val = inp ? inp.value.trim() : '';
+            if (!val) return;
+            const st = trackerData.stages.find(x => x.id === stageId);
+            if (!st) return;
+            st.tasks = st.tasks || [];
+            if (!st.tasks.includes(val)) st.tasks.push(val);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function removeStageTask(stageId, idx) {
+            if (!isLeaderUnlocked) return;
+            const st = trackerData.stages.find(x => x.id === stageId);
+            if (!st || !Array.isArray(st.tasks)) return;
+            st.tasks.splice(idx, 1);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function addStageBadge(stageId) {
+            if (!isLeaderUnlocked) return;
+            const inp = document.getElementById(`add-badge-inp-${stageId}`);
+            const val = inp ? inp.value.trim() : '';
+            if (!val) return;
+            const st = trackerData.stages.find(x => x.id === stageId);
+            if (!st) return;
+            st.proficiencyBadges = st.proficiencyBadges || [];
+            if (!st.proficiencyBadges.includes(val)) st.proficiencyBadges.push(val);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function removeStageBadge(stageId, idx) {
+            if (!isLeaderUnlocked) return;
+            const st = trackerData.stages.find(x => x.id === stageId);
+            if (!st || !Array.isArray(st.proficiencyBadges)) return;
+            st.proficiencyBadges.splice(idx, 1);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        async function saveTrackerPassword() {
+            if (!isLeaderUnlocked) return;
+            const val = document.getElementById('settings-pw-input').value.trim();
+            if (!val) return;
+            trackerData.troopPassword = val;
+            await persistTrackerData();
+            const pwInput = document.getElementById('settings-pw-input');
+            if (pwInput) {
+                pwInput.classList.add('border-emerald-500');
+                setTimeout(() => pwInput.classList.remove('border-emerald-500'), 1500);
+            }
+        }
+
+        function exportTrackerJSON() {
+            if (!isLeaderUnlocked) return;
+            const blob = new Blob([JSON.stringify(trackerData, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'princescouts_advancement_6th_ms.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function resetTrackerData() {
+            if (!isLeaderUnlocked) return;
+            localStorage.removeItem(TRACKER_STORAGE_KEY);
+            trackerData = structuredClone(defaultTrackerData);
+            refreshAllViews();
+            await persistTrackerData();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;');
+        }
+
+        window.openLeaderLoginModal = openLeaderLoginModal;
+        window.closeLeaderLoginModal = closeLeaderLoginModal;
+        window.lockLeaderMode = lockLeaderMode;
+        window.openLeaderWorkspace = openLeaderWorkspace;
+        window.closeLeaderWorkspace = closeLeaderWorkspace;
+        window.quickSelectScout = quickSelectScout;
+        window.toggleAtRiskOverview = toggleAtRiskOverview;
+        window.promoteScoutToNextStage = promoteScoutToNextStage;
+        window.renderLeaderScoutEditor = renderLeaderScoutEditor;
+        window.saveScoutProgressFromEditor = saveScoutProgressFromEditor;
+        window.deleteTrackerScout = deleteTrackerScout;
+        window.saveStageTimeline = saveStageTimeline;
+        window.addStageTask = addStageTask;
+        window.removeStageTask = removeStageTask;
+        window.addStageBadge = addStageBadge;
+        window.removeStageBadge = removeStageBadge;
+        window.saveTrackerPassword = saveTrackerPassword;
+        window.exportTrackerJSON = exportTrackerJSON;
+        window.resetTrackerData = resetTrackerData;
+        window.downloadScoutCsvTemplate = downloadScoutCsvTemplate;
+        window.importBulkScouts = importBulkScouts;
+
+        // Init
+        applyLogo();
+        syncLeaderBody();
+        renderHeroStagePills();
+        setTroopUnlockedState(false);
+        initCloudBackend();
+    </script>
+</body>
+</html>
